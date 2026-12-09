@@ -24,6 +24,30 @@
           "value": "最大素因子限制了判定时需要考察的递增根。本题问能否把对最大素因子的依赖集中到一个乘法因子中，使所有排列长度共用同一个多项式指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes prime lengths with vacuous universal feasibility. The source treats length one as vacuously feasible, so the unique length-one input has a constant-time acceptance rule.",
+        "correspondence": {
+          "conclusion": "The existential machine, computable factor, and constant exponent precede all inputs. The machine halts within their bound and returns true exactly on universal instances.",
+          "correspondence": "The source’s polynomial factor in the length is bounded by a constant times a fixed integer power on lengths at least two. Polynomial encoding conversions and fixed machine simulation overhead keep the exponent independent of the parameter.",
+          "definitions": "Position-label fibers implement the equal-length partitions of §1.2. The universal predicate uses the divisor set of §4 and the parameter takes the greatest prime divisor as in §5.1.",
+          "hypotheses": "The input ranges over all permutations of every length at least two. The source defines the parameter from length two onward and gives the outcome for length one separately.",
+          "reviewer": "site-review-lA4dpymyVM2b9ZKGuiU0yjQemB48f_9yy98C9dXT2aY",
+          "scope": "The declaration gives the affirmative side of the authors’ question. Proposition 5.2(1), Corollary 5.3 and prime-square FPT give prior results. The §5.2 profile questions and §6 prescribed-root questions have distinct quantifiers and inputs.",
+          "source_statement": "The open question in §5.1, p. 32 of arXiv:2612.05879v1 asks about FPT in the largest prime factor of unrestricted universal increasing-root recognition."
+        },
+        "dependencies": "The local definitions give the partition, divisor filter, encoding, and bounded machine semantics using Mathlib. Polynomial changes between explicit encodings and deterministic machine models preserve FPT.",
+        "domains": "The Lean input is Equiv.Perm (Fin n), order-isomorphic to permutations of the paper’s [n]. Its finite labels name disjoint subsequences and the parameter is a natural prime divisor.",
+        "evidence": {
+          "audit_sha256": "84d75c1001a74a2a92879e0566fde9cad6b26eeeed87b06d3a00cbfc6c2f13cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "279aa2daa09ceae559dc7602ab337c828b4a996cd6ecf4be34315050d0f525d2"
+        },
+        "nonvacuity": "At length four, k = 2 must be tested. The identity admits two increasing pairs and the decreasing permutation admits none, requiring different outcomes.",
+        "preparer": "site-publication-596f622f6bbd7212bb63b91a0e098a0917190b0d",
+        "reviewer": "site-review-lA4dpymyVM2b9ZKGuiU0yjQemB48f_9yy98C9dXT2aY",
+        "source_sha256": "9c35e71253952214e168fc10a1dadb9b455699ea719b3bfddcf59b9de498b7fd",
+        "target_digest": "df806623e2fb7e8a081fbea874d26725c9e629bd2ba956cdd5cd33b76a1af991"
+      },
       "source": {
         "authors": [
           "Mathilde Bouvel",
@@ -36,7 +60,7 @@
         "revision": "596f622f6bbd7212bb63b91a0e098a0917190b0d",
         "sha256": "9c35e71253952214e168fc10a1dadb9b455699ea719b3bfddcf59b9de498b7fd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df806623e2fb7e8a081fbea874d26725c9e629bd2ba956cdd5cd33b76a1af991"
     }
   }
