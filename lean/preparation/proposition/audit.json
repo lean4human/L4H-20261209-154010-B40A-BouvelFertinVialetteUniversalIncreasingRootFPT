@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Since each tested k is a proper divisor greater than one, n / k is at least two. The universal test excludes k = 0, 1, and n.",
+      "clause": "increasing-root",
+      "conclusion": "A witness assigns all positions to k disjoint parts with exactly n / k positions each. The pairwise condition gives the strict increase required in every part.",
+      "definitions": "The fibers of a function from Fin n to Fin k partition the positions. A fiber read in index order is increasing exactly when its permutation values are strictly ordered.",
+      "dependencies": "The definition uses finite position and label sets, equality of labels, finite fiber cardinality, and the natural order on indices and values.",
+      "hypotheses": "The enclosing universal test supplies k dividing n and 1 < k < n. Thus n / k is the exact positive integer part size required by the source.",
+      "nonvacuity": "At n = 4, the identity permutation has a 2-root and the decreasing permutation lacks one, since each required part has two entries.",
+      "quantifiers": "For each tested divisor k, there is a position labeling. Cardinality is required for every label and increasing order for every ordered pair in each fiber.",
+      "scope_and_credit": "The equal-length strictly increasing partition is the authors’ §1.2 definition. Label names represent the partition without adding conditions because the question asks for existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime length has no nontrivial proper divisor. The universally quantified implication is then true for every permutation of that length.",
+      "clause": "universal-divisors",
+      "conclusion": "The universal predicate holds exactly when every eligible divisor has a decomposition. Different eligible divisors may use different decompositions.",
+      "definitions": "The three guards k ∣ n, 1 < k, and k < n define the paper’s set of nontrivial proper divisors, and the consequent applies the root predicate there.",
+      "dependencies": "This definition uses bfvIncreasingRoot. The authors’ Proposition 5.2(1) separately establishes the equivalence with testing every prime divisor at composite lengths.",
+      "hypotheses": "The only guards on a tested k are divisibility and the two strict bounds from §4. The permutation is arbitrary at its input length.",
+      "nonvacuity": "The divisor set at length 12 contains 2, 3, 4, and 6, so the universal predicate genuinely imposes four root conditions there.",
+      "quantifiers": "Every natural k meeting the divisor hypotheses requires its own witness to bfvIncreasingRoot. The same permutation is used in all tests.",
+      "scope_and_credit": "Bouvel, Fertin, and Vialette define this universal recognition variant in §4. Their existential variant and profile realizability questions use different quantifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime length n has parameter n. For a prime power p raised to any positive exponent, this definition returns p.",
+      "clause": "largest-prime-divisor",
+      "conclusion": "The selected number is the argument to the computable multiplicative factor in the run budget. It depends only on the permutation length.",
+      "definitions": "The range ending at n includes all positive divisors of n for n at least two. The filtered supremum on naturals is the largest prime divisor P⁺(n).",
+      "dependencies": "The definition uses Nat.Prime, natural divisibility and finite supremum. The paper’s trial-division observation gives an effective way to obtain the prime divisors from the length.",
+      "hypotheses": "The target calls the parameter on n at least two, which ensures a nonempty set of prime divisors and makes the supremum a genuine maximum.",
+      "nonvacuity": "At n = 12 the filtered prime divisors are 2 and 3, so the parameter is 3. The larger proper divisors 4 and 6 are composite.",
+      "quantifiers": "For each input length, the finite filter includes every prime p dividing n and the supremum chooses the greatest such p.",
+      "scope_and_credit": "The paper names P⁺(n) in §5.1 and asks about this parameter. Its prescribed-root questions use the supplied number of subsequences or their common length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source declares length one universally feasible and defines the parameter from length two onward. The unique length-one input can be accepted in constant time by inspecting its unary length prefix.",
+      "clause": "input-domain",
+      "conclusion": "Every admissible permutation must receive the correct Boolean decision within the common bound. The input encoding includes its length and each value in position order.",
+      "definitions": "Equiv.Perm (Fin n) represents all permutations of the paper’s [n] via the order-preserving relabeling that adds one to each zero-based index and value.",
+      "dependencies": "The index shift retains both subdivision by positions and strict comparisons of values. The explicit unary encoding has quadratic size and polynomial conversions to and from an explicit list.",
+      "hypotheses": "The input guard is 2 ≤ n, the domain where P⁺(n) is defined. Both composite and prime lengths and all pattern classes are present.",
+      "nonvacuity": "All permutations at length four satisfy the input guards, including increasing and decreasing permutations with different universal decision values.",
+      "quantifiers": "The target ranges over every natural n from two onward and every bijection of Fin n with itself, all after choosing the global algorithm and bound.",
+      "scope_and_credit": "The permutation domain is unrestricted as in §4. The complexity bound is stated on the domain of the parameter from §5.1, and §4 gives the trivial decision for length one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The machine must halt even at prime lengths, where the correct output is true. Any constant multiplier in the paper’s polynomial bound can be absorbed into the computable factor.",
+      "clause": "uniform-fpt-decision",
+      "conclusion": "By the prescribed fuel the machine has halted, and the returned Boolean is true exactly when the permutation has every required root. This gives both soundness and completeness.",
+      "definitions": "bfvRun starts on the encoded permutation and retains a halting Boolean under additional fuel. The fuel is the product of the parameter-only factor and the common fixed power of the length.",
+      "dependencies": "Polynomial conversion between explicit encodings and polynomial simulation by a deterministic single-tape machine preserve FPT. A polynomial overhead changes the factor by a computable operation and changes the exponent by a fixed amount or multiplier.",
+      "hypotheses": "Computable factor gives the effectiveness in the paper’s definition. The natural exponent is fixed globally, and all encoded inputs are arbitrary permutations with n at least two.",
+      "nonvacuity": "A machine that never halts violates the run equality. A constant answer violates correctness for either the identity or the decreasing permutation at length four.",
+      "quantifiers": "A single deterministic machine, computable natural-valued function, and natural exponent are chosen before all admissible lengths and permutations. The returned Boolean may depend on the input.",
+      "scope_and_credit": "The affirmative proposition formalizes the authors’ §5.1 question. Corollary 5.3 gives XP, and the discussion after its proof gives FPT on prime-square lengths.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "279aa2daa09ceae559dc7602ab337c828b4a996cd6ecf4be34315050d0f525d2",
+  "repository": "lean4human/L4H-20261209-154010-B40A-BouvelFertinVialetteUniversalIncreasingRootFPT",
+  "reviewer_operation": "site-review-lA4dpymyVM2b9ZKGuiU0yjQemB48f_9yy98C9dXT2aY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses anchor the equal-length partition, the universal divisor quantifier, the largest-prime parameter, the unrestricted input domain, and the uniform computable time bound with exact Boolean correctness. They cover the question in §5.1 with the definitions in §1.2 and §4. Prime and length-one conventions, XP at general lengths, and FPT at prime-square lengths each retain their source scope.",
+  "source_digest": "9c35e71253952214e168fc10a1dadb9b455699ea719b3bfddcf59b9de498b7fd",
+  "target_id": "proposition"
+}

@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An increasing $k$-root is a partition of the positions into $k$ subsequences of length $n/k$, each strictly increasing in value when read in position order.",
+      "id": "increasing-root",
+      "lean_fragment": "def bfvIncreasingRoot {n : ℕ} (permutation : Equiv.Perm (Fin n)) (k : ℕ) : Prop :=\n  ∃ block : Fin n → Fin k,\n    (∀ label : Fin k, (Finset.univ.filter fun i : Fin n => block i = label).card = n / k) ∧\n    (∀ i j : Fin n, i < j → block i = block j → permutation i < permutation j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Only divisors with $1<k<n$ are tested, so the universal condition holds vacuously at prime lengths.",
+      "id": "universal-divisors",
+      "lean_fragment": "∀ k : ℕ, k ∣ n → 1 < k → k < n → bfvIncreasingRoot permutation k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is universal increasing-root recognition fixed-parameter tractable with respect to $P^+(n)$, the largest prime divisor of the permutation length $n$?",
+      "id": "largest-prime-divisor",
+      "lean_fragment": "((Finset.range (n + 1)).filter fun p => Nat.Prime p ∧ p ∣ n).sup id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The input is an arbitrary permutation of $[n]$ with $n\\ge 2$.",
+      "id": "input-domain",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n → ∀ permutation : Equiv.Perm (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, do there exist a single deterministic decision algorithm, a computable function $f\\colon\\mathbb{N}\\to\\mathbb{N}$, and a constant $c\\in\\mathbb{N}$ such that, for every permutation of length $n\\ge 2$, the algorithm decides whether the permutation admits an increasing $k$-root for every nontrivial proper divisor $k$ of $n$ within $f(P^+(n))\\,n^c$ time?",
+      "id": "uniform-fpt-decision",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (machine : BfvMachine) (factor : ℕ → ℕ) (exponent : ℕ),\n    Computable factor ∧\n      ∀ (n : ℕ), 2 ≤ n → ∀ permutation : Equiv.Perm (Fin n),\n        ∃ answer : Bool,\n          bfvRun machine (bfvPermutationInput permutation)\n              (factor (bfvLargestPrimeDivisor n) * n ^ exponent) = .inl answer ∧\n            (answer = true ↔ bfvUniversalIncreasingRoots permutation)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-596f622f6bbd7212bb63b91a0e098a0917190b0d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the affirmative answer through a uniform deterministic machine, a computable parameter factor, one fixed exponent, and a Boolean decision equivalent to universal increasing-root feasibility.",
+      "credit": "Mathilde Bouvel, Guillaume Fertin, and Stéphane Vialette pose the question in §5.1, p. 32 of arXiv:2612.05879v1, after the proof of Corollary 5.3.",
+      "motivation": "Corollary 5.3 gives polynomial time for each fixed upper bound on the prime divisors. The question asks for a single polynomial exponent while the largest prime divisor varies.",
+      "statement": "Is universal increasing-root recognition fixed-parameter tractable with respect to $P^+(n)$, the largest prime divisor of the permutation length $n$? Equivalently, do there exist a single deterministic decision algorithm, a computable function $f\\colon\\mathbb{N}\\to\\mathbb{N}$, and a constant $c\\in\\mathbb{N}$ such that, for every permutation of length $n\\ge 2$, the algorithm decides whether the permutation admits an increasing $k$-root for every nontrivial proper divisor $k$ of $n$ within $f(P^+(n))\\,n^c$ time?",
+      "title": "Fixed-parameter tractability of universal increasing-root recognition by the largest prime divisor"
+    },
+    "zh": {
+      "contribution": "Lean 将肯定答案写成存在一台统一的确定性图灵机、一个可计算的参数因子和一个固定指数，并要求机判真的充要条件是输入排列对每个非平凡真因子均具有递增根。",
+      "credit": "Mathilde Bouvel、Guillaume Fertin 和 Stéphane Vialette 在 arXiv:2612.05879v1 第 5.1 节第 32 页推论 5.3 的证明之后提出本题。",
+      "motivation": "推论 5.3 对素因子具有任意固定上界的排列长度给出多项式时间算法。本题问最大素因子变化时能否共用一个多项式指数。",
+      "statement": "以排列长度 $n$ 的最大素因子 $P^+(n)$ 为参数，全称递增根识别是否固定参数可解？等价地，是否存在一个统一的确定性判定算法、一个可计算函数 $f\\colon\\mathbb{N}\\to\\mathbb{N}$和一个常数 $c\\in\\mathbb{N}$，使得对每个长度为 $n\\ge 2$ 的排列，该算法都能在 $f(P^+(n))\\,n^c$ 时间内判定该排列是否对 $n$ 的每个非平凡真因子 $k$ 都具有递增 $k$ 根？",
+      "title": "以最大素因子为参数的全称递增根识别的固定参数可解性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-154010-B40A-BouvelFertinVialetteUniversalIncreasingRootFPT",
+  "review_scope": {
+    "boundary_cases": "The target includes prime lengths with vacuous universal feasibility. The source treats length one as vacuously feasible, so the unique length-one input has a constant-time acceptance rule.",
+    "correspondence": {
+      "conclusion": "The existential machine, computable factor, and constant exponent precede all inputs. The machine halts within their bound and returns true exactly on universal instances.",
+      "correspondence": "The source’s polynomial factor in the length is bounded by a constant times a fixed integer power on lengths at least two. Polynomial encoding conversions and fixed machine simulation overhead keep the exponent independent of the parameter.",
+      "definitions": "Position-label fibers implement the equal-length partitions of §1.2. The universal predicate uses the divisor set of §4 and the parameter takes the greatest prime divisor as in §5.1.",
+      "hypotheses": "The input ranges over all permutations of every length at least two. The source defines the parameter from length two onward and gives the outcome for length one separately.",
+      "reviewer": "site-review-lA4dpymyVM2b9ZKGuiU0yjQemB48f_9yy98C9dXT2aY",
+      "scope": "The declaration gives the affirmative side of the authors’ question. Proposition 5.2(1), Corollary 5.3 and prime-square FPT give prior results. The §5.2 profile questions and §6 prescribed-root questions have distinct quantifiers and inputs.",
+      "source_statement": "The open question in §5.1, p. 32 of arXiv:2612.05879v1 asks about FPT in the largest prime factor of unrestricted universal increasing-root recognition."
+    },
+    "dependencies": "The local definitions give the partition, divisor filter, encoding, and bounded machine semantics using Mathlib. Polynomial changes between explicit encodings and deterministic machine models preserve FPT.",
+    "domains": "The Lean input is Equiv.Perm (Fin n), order-isomorphic to permutations of the paper’s [n]. Its finite labels name disjoint subsequences and the parameter is a natural prime divisor.",
+    "nonvacuity": "At length four, k = 2 must be tested. The identity admits two increasing pairs and the decreasing permutation admits none, requiring different outcomes.",
+    "preparer": "site-publication-596f622f6bbd7212bb63b91a0e098a0917190b0d",
+    "reviewer": "site-review-lA4dpymyVM2b9ZKGuiU0yjQemB48f_9yy98C9dXT2aY",
+    "source_sha256": "9c35e71253952214e168fc10a1dadb9b455699ea719b3bfddcf59b9de498b7fd",
+    "target_digest": "df806623e2fb7e8a081fbea874d26725c9e629bd2ba956cdd5cd33b76a1af991"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "locator": "§5.1, printed and PDF p. 32, question immediately after the proof of Corollary 5.3",
+    "path": "README.md",
+    "prior_credit": "Bouvel, Fertin, and Vialette reduce universal recognition at composite lengths to recognition for each prime divisor in Proposition 5.2(1) and obtain an XP time bound in Corollary 5.3. Theorems 4.1–4.2 give classical NP-completeness even at prime-square lengths with varying prime. The discussion after Corollary 5.3 observes that the prime-square restriction is FPT in that prime because it bounds the entire length.",
+    "revision": "596f622f6bbd7212bb63b91a0e098a0917190b0d",
+    "sha256": "9c35e71253952214e168fc10a1dadb9b455699ea719b3bfddcf59b9de498b7fd"
+  },
+  "source_digest": "9c35e71253952214e168fc10a1dadb9b455699ea719b3bfddcf59b9de498b7fd",
+  "sources": {
+    "README.md": {
+      "sha256": "9c35e71253952214e168fc10a1dadb9b455699ea719b3bfddcf59b9de498b7fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef bfvIncreasingRoot {n : ℕ} (permutation : Equiv.Perm (Fin n)) (k : ℕ) : Prop :=\n  ∃ block : Fin n → Fin k,\n    (∀ label : Fin k, (Finset.univ.filter fun i : Fin n => block i = label).card = n / k) ∧\n    (∀ i j : Fin n, i < j → block i = block j → permutation i < permutation j)\n\ndef bfvUniversalIncreasingRoots {n : ℕ} (permutation : Equiv.Perm (Fin n)) : Prop :=\n  ∀ k : ℕ, k ∣ n → 1 < k → k < n → bfvIncreasingRoot permutation k\n\nnoncomputable def bfvLargestPrimeDivisor (n : ℕ) : ℕ := by\n  classical\n  exact ((Finset.range (n + 1)).filter fun p => Nat.Prime p ∧ p ∣ n).sup id\n\n/-- Encode the length and the zero-based values as unary blocks delimited by zero bits. -/\ndef bfvPermutationInput {n : ℕ} (permutation : Equiv.Perm (Fin n)) : List Bool :=\n  (List.replicate n true ++ [false]) ++\n    (List.finRange n).flatMap (fun i => List.replicate (permutation i).val true ++ [false])\n\n/-- The tape alphabet has a blank, two input bits, and finitely many work symbols. -/\nabbrev BfvTapeSymbol (workSymbols : ℕ) := Option Bool ⊕ Fin workSymbols\n\ninductive BfvDirection\n  | left\n  | right\n\n/-- A deterministic single-tape Turing machine with Boolean halting outputs. -/\nstructure BfvMachine where\n  states : ℕ\n  workSymbols : ℕ\n  initialState : Fin states\n  transition : Fin states → BfvTapeSymbol workSymbols →\n    Bool ⊕ (Fin states × BfvTapeSymbol workSymbols × BfvDirection)\n\nstructure BfvConfiguration (machine : BfvMachine) where\n  state : Fin machine.states\n  head : ℤ\n  tape : ℤ → BfvTapeSymbol machine.workSymbols\n\n/-- Simulate at most the given number of transitions, preserving a halting output. -/\ndef bfvRun (machine : BfvMachine) (input : List Bool) :\n    ℕ → Bool ⊕ BfvConfiguration machine\n  | 0 =>\n    .inr\n      { state := machine.initialState\n        head := 0\n        tape := fun i => if i < 0 then .inl none else .inl (input[i.toNat]?) }\n  | steps + 1 =>\n    match bfvRun machine input steps with\n    | .inl answer => .inl answer\n    | .inr current =>\n      match machine.transition current.state (current.tape current.head) with\n      | .inl answer => .inl answer\n      | .inr (state, symbol, direction) =>\n        let head :=\n          match direction with\n          | .left => current.head - 1\n          | .right => current.head + 1\n        .inr\n          { state := state\n            head := head\n            tape := fun i => if i = current.head then symbol else current.tape i }\n\n/-- Bouvel, Fertin, and Vialette's FPT question for universal increasing-root recognition. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (machine : BfvMachine) (factor : ℕ → ℕ) (exponent : ℕ),\n    Computable factor ∧\n      ∀ (n : ℕ), 2 ≤ n → ∀ permutation : Equiv.Perm (Fin n),\n        ∃ answer : Bool,\n          bfvRun machine (bfvPermutationInput permutation)\n              (factor (bfvLargestPrimeDivisor n) * n ^ exponent) = .inl answer ∧\n            (answer = true ↔ bfvUniversalIncreasingRoots permutation)\n",
+    "state": "preparing",
+    "target_digest": "df806623e2fb7e8a081fbea874d26725c9e629bd2ba956cdd5cd33b76a1af991"
+  },
+  "target_id": "proposition"
+}
