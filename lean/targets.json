@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-154010-B40A-BouvelFertinVialetteUniversalIncreasingRootFPT",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is universal increasing-root recognition fixed-parameter tractable with respect to $P^+(n)$, the largest prime divisor of the permutation length $n$? Equivalently, do there exist a single deterministic decision algorithm, a computable function $f\\colon\\mathbb{N}\\to\\mathbb{N}$, and a constant $c\\in\\mathbb{N}$ such that, for every permutation of length $n\\ge 2$, the algorithm decides whether the permutation admits an increasing $k$-root for every nontrivial proper divisor $k$ of $n$ within $f(P^+(n))\\,n^c$ time?",
+          "title": "Fixed-parameter tractability of universal increasing-root recognition by the largest prime divisor",
+          "value": "The largest prime divisor controls which prescribed root tests are needed. The question asks whether the dependence on that prime can be confined to a multiplicative factor, with one polynomial exponent for all permutation lengths."
+        },
+        "zh": {
+          "statement": "以排列长度 $n$ 的最大素因子 $P^+(n)$ 为参数，全称递增根识别是否固定参数可解？等价地，是否存在一个统一的确定性判定算法、一个可计算函数 $f\\colon\\mathbb{N}\\to\\mathbb{N}$和一个常数 $c\\in\\mathbb{N}$，使得对每个长度为 $n\\ge 2$ 的排列，该算法都能在 $f(P^+(n))\\,n^c$ 时间内判定该排列是否对 $n$ 的每个非平凡真因子 $k$ 都具有递增 $k$ 根？",
+          "title": "以最大素因子为参数的全称递增根识别的固定参数可解性",
+          "value": "最大素因子限制了判定时需要考察的递增根。本题问能否把对最大素因子的依赖集中到一个乘法因子中，使所有排列长度共用同一个多项式指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mathilde Bouvel",
+          "Guillaume Fertin",
+          "Stéphane Vialette"
+        ],
+        "locator": "§5.1, printed and PDF p. 32, question immediately after the proof of Corollary 5.3",
+        "path": "README.md",
+        "prior_credit": "Bouvel, Fertin, and Vialette reduce universal recognition at composite lengths to recognition for each prime divisor in Proposition 5.2(1) and obtain an XP time bound in Corollary 5.3. Theorems 4.1–4.2 give classical NP-completeness even at prime-square lengths with varying prime. The discussion after Corollary 5.3 observes that the prime-square restriction is FPT in that prime because it bounds the entire length.",
+        "revision": "596f622f6bbd7212bb63b91a0e098a0917190b0d",
+        "sha256": "9c35e71253952214e168fc10a1dadb9b455699ea719b3bfddcf59b9de498b7fd"
+      },
+      "state": "preparing",
+      "target_digest": "df806623e2fb7e8a081fbea874d26725c9e629bd2ba956cdd5cd33b76a1af991"
+    }
+  }
 }
